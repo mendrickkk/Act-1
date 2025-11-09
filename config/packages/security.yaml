@@ -19,7 +19,6 @@ security:
             lazy: true
             provider: users_in_memory
             stateless: false
-            entry_point: App\Security\AccessDeniedEntryPoint
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }
 

@@ -1,10 +1,9 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Dashboard{% endblock %}
+{% block title %}Access Denied{% endblock %}
 
 {% block body %}
-    <div style="max-width: 800px; margin: 50px auto; padding: 20px; font-family: Arial, sans-serif;">
-        <h1>Welcome to the dashboard! (Protected Area)</h1>
-        <p>This is a protected area that requires a user authentication.</p>
-    </div>
+    <h1>Access Denied</h1>
+    <p>You do not have permission to view this page.</p>
+    <a href="{{ path('app_login') }}">Go to login</a>
 {% endblock %}
