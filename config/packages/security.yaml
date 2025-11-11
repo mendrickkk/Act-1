@@ -2,23 +2,24 @@ security:
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
     providers:
-        users_in_memory:
+        in_memory_users:
             memory:
                 users:
-                    user:
-                        password: '$2y$10$FYIo1VUDudcrH.GdHVK8c.uDPUn6R5aJ9iJeicFBmDTeWGBzv2eR6'
+                    adminkurt:
+                        password: '$2y$13$U6jgmu.g7wAbDOs8EDVjg.uQXChrlbnvikAZ1ko7Ha72DcjsiA8Te'
+                        roles: ['ROLE_ADMIN', 'ROLE_USER']
+                    usermendrick:
+                        password: '$2y$13$U6jgmu.g7wAbDOs8EDVjg.uQXChrlbnvikAZ1ko7Ha72DcjsiA8Te'
                         roles: ['ROLE_USER']
-                    guest:
-                        password: '$2y$10$1G8r7NhwaF5FQ87kT6cyuO1j.iBuxUeqdJowdYWw6ggv3zAR8ssFi'
-                        roles: []
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
             lazy: true
-            provider: users_in_memory
-            stateless: false
+            provider: in_memory_users
+            stateless: true
+            http_basic: true
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }
 
