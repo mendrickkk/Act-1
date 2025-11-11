@@ -22,7 +22,7 @@ security:
             http_basic: true
     access_control:
         - { path: ^/dashboard, roles: ROLE_USER }
-
+        - { path: ^/dashboard, roles: ROLE_ADMIN }
 when@test:
     security:
         password_hashers:
